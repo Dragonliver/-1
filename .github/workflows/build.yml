@@ -19,8 +19,6 @@ jobs:
           cp *.html www/ 2>/dev/null || true
           cp *.css www/ 2>/dev/null || true
           cp *.js www/ 2>/dev/null || true
-          cp -r css www/ 2>/dev/null || true
-          cp -r js www/ 2>/dev/null || true
           ls -la www/
       
       - name: Install Capacitor
