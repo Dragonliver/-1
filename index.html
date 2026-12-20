@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <title>Линия — мессенджер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="messenger" id="messenger">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <a class="brand" href="#" aria-label="Линия">
+          <span class="brand-mark">л</span>
+          <span>линия</span>
+        </a>
+
+        <button class="icon-button" id="newChatButton" aria-label="Новый чат" title="Новый чат">
+          <span>＋</span>
+        </button>
+      </header>
+
+      <div class="sidebar-title">
+        <div>
+          <p class="eyebrow">ВАШЕ ОБЩЕНИЕ</p>
+          <h1>Сообщения</h1>
+        </div>
+        <button class="icon-button subtle-button" id="menuButton" aria-label="Открыть меню" title="Меню">
+          <span>···</span>
+        </button>
+      </div>
+
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Поиск по чатам">
+        <kbd>⌘ K</kbd>
+      </label>
+
+      <nav class="filters" aria-label="Фильтр чатов">
+        <button class="filter-button active" data-filter="all">Все</button>
+        <button class="filter-button" data-filter="unread">Непрочитанные</button>
+        <button class="filter-button" data-filter="pinned">Закреплённые</button>
+      </nav>
+
+      <section class="chat-list" id="chatList" aria-label="Список чатов"></section>
+
+      <footer class="profile-card">
+        <button class="profile-button" id="profileButton">
+          <span class="avatar avatar-me">А</span>
+          <span class="profile-info">
+            <strong id="myNameLabel">Алексей</strong>
+            <span><i class="online-dot"></i> Мой профиль</span>
+          </span>
+        </button>
+        <button class="icon-button subtle-button" id="settingsButton" aria-label="Настройки" title="Настройки">
+          <span>⚙</span>
+        </button>
+      </footer>
+    </aside>
+
+    <section class="conversation">
+      <header class="conversation-header">
+        <button class="back-button" id="backButton" aria-label="Назад к чатам">←</button>
+        <span class="avatar" id="headerAvatar">М</span>
+
+        <div class="contact-info">
+          <h2 id="contactName">Мария</h2>
+          <span id="contactStatus">в сети</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-button subtle-button" id="searchInChatButton" aria-label="Найти в чате" title="Найти в чате">
+            <span>⌕</span>
+          </button>
+          <button class="icon-button subtle-button" id="chatMenuButton" aria-label="Меню чата" title="Меню чата">
+            <span>···</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="chat-search-bar hidden" id="chatSearchBar">
+        <input id="chatSearchInput" type="search" placeholder="Найти сообщение в этом чате">
+        <button class="text-button" id="closeChatSearch">Закрыть</button>
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="typing-indicator hidden" id="typingIndicator">
+        Собеседник печатает<span class="typing-dots">...</span>
+      </div>
+
+      <form class="message-form" id="messageForm">
+        <button class="attach-button" type="button" id="attachButton" aria-label="Вложения" title="Вложения">＋</button>
+        <input id="messageInput" type="text" placeholder="Напишите сообщение..." autocomplete="off" aria-label="Текст сообщения">
+        <button class="emoji-button" type="button" id="emojiButton" aria-label="Добавить эмодзи" title="Эмодзи">☺</button>
+        <button class="send-button" type="submit">Отправить <span>→</span></button>
+      </form>
+      <p class="composer-hint">Enter — отправить <span>·</span> Ваши сообщения сохраняются на этом устройстве</p>
+    </section>
+  </main>
+
+  <div class="overlay hidden" id="overlay"></div>
+
+  <section class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="modal-header">
+      <div>
+        <p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p>
+        <h2 id="settingsTitle">Настройки</h2>
+      </div>
+      <button class="icon-button close-modal" aria-label="Закрыть">×</button>
+    </header>
+
+    <div class="settings-content">
+      <div class="settings-group">
+        <p class="settings-label">Внешний вид</p>
+        <label class="setting-row">
+          <span class="setting-icon">◐</span>
+          <span class="setting-copy">
+            <strong>Тёмная тема</strong>
+            <small>Комфортный вид при слабом освещении</small>
+          </span>
+          <input class="switch" id="themeToggle" type="checkbox">
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <p class="settings-label">Уведомления</p>
+        <label class="setting-row">
+          <span class="setting-icon">♢</span>
+          <span class="setting-copy">
+            <strong>Звуковые уведомления</strong>
+            <small>Звук при отправке сообщения</small>
+          </span>
+          <input class="switch" id="soundToggle" type="checkbox" checked>
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <p class="settings-label">Ваш аккаунт</p>
+        <button class="setting-row setting-action" id="editNameButton">
+          <span class="setting-icon">А</span>
+          <span class="setting-copy">
+            <strong>Имя профиля</strong>
+            <small id="settingsName">Алексей</small>
+          </span>
+          <span class="row-arrow">›</span>
+        </button>
+        <button class="setting-row setting-action" id="clearAllButton">
+          <span class="setting-icon danger-icon">⌫</span>
+          <span class="setting-copy">
+            <strong>Очистить все чаты</strong>
+            <small>Удалить сообщения с этого устройства</small>
+          </span>
+          <span class="row-arrow">›</span>
+        </button>
+      </div>
+
+      <p class="settings-note">Линия · личные сообщения без лишнего</p>
+    </div>
+  </section>
+
+  <section class="context-menu hidden" id="contextMenu" role="menu"></section>
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
